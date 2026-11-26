@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金火花烤串 · 全案运营方案（自助烤 / 薄利多销）</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+       background:#F5F2EC;color:#1E1A14;line-height:1.8;font-size:15px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:540px;margin:0 auto;background:#F5F2EC;min-height:100vh;}
+
+  .hero{background:linear-gradient(160deg,#170E06 0%,#3E2410 55%,#8A4A14 100%);
+        padding:38px 24px 32px;color:#fff;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:250px;height:250px;
+        border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.24),transparent 70%);}
+  .hero .tag{display:inline-block;font-size:11px;letter-spacing:1px;color:#F4C07A;
+        border:1px solid rgba(244,192,122,.42);padding:4px 11px;border-radius:20px;margin-bottom:15px;}
+  .hero h1{font-size:24px;font-weight:800;line-height:1.48;}
+  .hero h1 em{font-style:normal;color:#FFDCA8;}
+  .hero p{font-size:13px;color:#BE9E7E;margin-top:12px;line-height:1.72;}
+  .hero .kpi{display:flex;gap:9px;margin-top:19px;position:relative;z-index:2;}
+  .hero .kpi div{flex:1;background:rgba(255,255,255,.07);border-radius:10px;padding:10px 4px;text-align:center;border:1px solid rgba(255,255,255,.08);}
+  .hero .kpi b{display:block;font-size:16px;color:#FFDCA8;font-weight:800;}
+  .hero .kpi span{font-size:10px;color:#A8896C;}
+
+  .sec{padding:27px 20px 4px;}
+  .sec h2{font-size:17.5px;font-weight:800;margin-bottom:15px;display:flex;align-items:center;gap:9px;line-height:1.5;}
+  .sec h2 i{font-style:normal;font-size:16px;}
+  .card{background:#fff;border-radius:14px;padding:19px 17px;margin-bottom:14px;
+        box-shadow:0 1px 3px rgba(30,26,20,.06);border:1px solid rgba(30,26,20,.05);}
+  .card h3{font-size:15px;font-weight:800;margin-bottom:10px;color:#16120C;}
+  .card p{font-size:14.2px;color:#4A4238;margin-bottom:10px;}
+  .card p:last-child{margin-bottom:0;}
+  .lead{background:linear-gradient(135deg,#3E2410,#8A4A14);color:#fff;border:none;}
+  .lead h3{color:#FFDCA8;font-size:15.5px;}
+  .lead p{color:#F0DFCB;font-size:14.5px;line-height:1.88;}
+  .lead strong{color:#FFF6E8;}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0;}
+  th{background:#F8F2E8;color:#6B5A48;font-weight:700;text-align:left;padding:9px 8px;
+     border-bottom:1px solid #EADCC8;font-size:12.5px;}
+  td{padding:9px 8px;border-bottom:1px solid #F3EADE;color:#3E352A;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .hot{color:#B9420B;font-weight:800;}
+  .ok{color:#3F6B2E;font-weight:700;}
+  .self{background:#FFF8EC;}
+
+  .num{display:inline-flex;width:21px;height:21px;border-radius:7px;background:#A3560F;color:#fff;
+       font-size:11.5px;font-weight:800;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;}
+  .li{display:flex;font-size:14.2px;color:#4A4238;margin-bottom:12px;line-height:1.85;}
+  .li:last-child{margin-bottom:0;}
+  .li b{color:#16120C;}
+
+  .warn{background:#FDF4E2;border-left:3px solid #CF9A34;border-radius:0 11px 11px 0;
+        padding:14px 16px;font-size:13.8px;color:#7A5416;margin-bottom:14px;line-height:1.82;}
+  .warn b{color:#8E5C08;}
+  .danger{background:#FBECE6;border-left:3px solid #B8503F;border-radius:0 11px 11px 0;
+        padding:14px 16px;font-size:13.8px;color:#7F2A20;margin-bottom:14px;line-height:1.82;}
+  .danger b{color:#8E1F0E;}
+  .good{background:#EFF7EC;border-left:3px solid #4A7A38;border-radius:0 11px 11px 0;
+        padding:14px 16px;font-size:13.8px;color:#32551F;margin-bottom:14px;line-height:1.82;}
+  .good b{color:#2A4A18;}
+
+  .kpis{display:flex;gap:8px;margin-bottom:14px;}
+  .kpis div{flex:1;background:#fff;border-radius:12px;padding:14px 8px;text-align:center;
+            border:1px solid rgba(30,26,20,.06);}
+  .kpis b{display:block;font-size:17px;font-weight:800;color:#A3560F;margin-bottom:2px;}
+  .kpis span{font-size:10.5px;color:#8A7A66;line-height:1.4;display:block;}
+
+  .mapbox{background:#fff;border-radius:14px;padding:8px 6px 2px;margin-bottom:14px;
+          border:1px solid rgba(30,26,20,.05);box-shadow:0 1px 3px rgba(30,26,20,.06);}
+  .mapbox svg{width:100%;height:auto;display:block;}
+  .mapnote{font-size:12px;color:#8A7A66;padding:0 12px 12px;line-height:1.6;}
+
+  .tl{position:relative;padding-left:23px;}
+  .tl::before{content:"";position:absolute;left:6px;top:7px;bottom:7px;width:2px;background:#EADCC8;}
+  .tl-item{position:relative;margin-bottom:15px;font-size:14px;color:#4A4238;line-height:1.8;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-22px;top:7px;width:10px;height:10px;
+                   border-radius:50%;background:#A3560F;border:2px solid #F5F2EC;}
+  .tl-item b{color:#16120C;display:block;margin-bottom:2px;}
+
+  .foot{padding:27px 20px 42px;text-align:center;}
+  .foot p{font-size:12px;color:#9A8E7E;line-height:1.95;}
+  .foot b{color:#4A4238;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="tag">天津 · 滨海新区 · 塘沽</span>
+    <h1>金火花烤串店<br><em>全案运营方案</em></h1>
+    <p>自助烤串（自己动手）· 300㎡ 一楼 · 20 人聚会区<br>综合毛利 45% · 无烤串师傅 · 薄利多销</p>
+    <div class="kpi">
+      <div><b>0 家</b><span>商圈在营自助烧烤</span></div>
+      <div><b>45%</b><span>综合毛利率</span></div>
+      <div><b>≈100 座</b><span>按 300㎡ 估算</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>🎯</i>一、先说这个模式能不能成立</h2>
+    <div class="card lead">
+      <h3>能，但它是一道数学题，不是一道口味题。</h3>
+      <p>你省掉了烤串师傅，食材酒水又不赚钱，毛利只有 45%——<strong>这套模式的意思很清楚：我不靠单价赚钱，我靠"一天来多少人"赚钱。</strong></p>
+      <p>那问题就变成了唯一一个问题：<strong>一天要坐多少人，才不亏？</strong>算不出来这个数，薄利多销就是"薄利少销"，越做越亏。</p>
+      <p><strong>这份方案第一件事就是把保本点算出来，第二件事才是怎么把人弄进来、怎么让人再来。</strong></p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>🧮</i>二、保本点：一天要坐满一次多一点</h2>
+
+    <div class="card">
+      <h3>先算成本（300㎡ 一楼）</h3>
+      <table>
+        <tr><th>项目</th><th>月成本（估算）</th><th>说明</th></tr>
+        <tr><td>房租</td><td>约 1.5—2.0 万</td><td>按 300㎡、1.7—2.2 元/㎡/天估</td></tr>
+        <tr><td>人工</td><td>约 3.0—3.8 万</td><td>前厅 3 + 后厨 3 + 收银 1，约 7 人</td></tr>
+        <tr><td>水电燃气</td><td>约 0.5—0.7 万</td><td>炭火、排烟、空调，夏天更高</td></tr>
+        <tr><td>杂费与损耗</td><td>约 0.3 万</td><td>餐具、清洁、食材损耗</td></tr>
+        <tr class="self"><td><b>固定成本合计</b></td><td class="hot"><b>约 5.3—6.5 万/月</b></td><td>约 1900—2300 元/天</td></tr>
+      </table>
+      <p style="margin-top:9px;font-size:13px;color:#8A7A66;"><b>这是估算，房租和人工要你给真实数</b>，我按塘沽一楼商铺的常规区间推。真实数一给，这张表就能换成实算。</p>
+    </div>
+
+    <div class="card">
+      <h3>按毛利 45% 倒推</h3>
+      <table>
+        <tr><th>目标</th><th>需要月流水</th><th>需要日流水</th><th>按人均 50 算</th></tr>
+        <tr><td>刚好不亏</td><td>约 11.8—14.4 万</td><td>约 4200—5100 元</td><td class="hot">85—100 人/天</td></tr>
+        <tr class="self"><td><b>月净利 2 万</b></td><td>约 16.2—18.9 万</td><td>约 5800—6700 元</td><td class="hot"><b>115—135 人/天</b></td></tr>
+        <tr><td>月净利 4 万</td><td>约 20.7—23.3 万</td><td>约 7400—8300 元</td><td>150—165 人/天</td></tr>
+      </table>
+    </div>
+
+    <div class="danger">
+      <b>把这句话说透：</b>300 平米按 100 座算（含 20 人区），<b>你一天要"坐满一次多一点"才保本，坐满一次半才有 2 万净利。</b>——<b>薄利多销的核心不是"便宜"，是"把座位坐满"。所以一切运营动作，都要围绕"提高上座率"和"提高翻台"，而不是"再降一点价"。</b>
+    </div>
+
+    <div class="warn">
+      <b>还有一个数字要跟老板核对：45% 毛利是怎么算出来的？</b>如果食材和酒水真的都是近成本价在卖，<b>45% 已经是很薄的毛利了</b>——再往下让，就没有任何容错空间（一次食材涨价、一次浪费，就吃掉利润）。<b>所以"薄利"到这里为止，不能再薄了。后面的空间在"多销"，不在"再薄"。</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>🅿️</i>三、位置与竞对：自助烧烤，塘沽商圈 0 家</h2>
+    <div class="mapbox">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="250" cy="250" r="167" fill="none" stroke="#EADCC8" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="250" cy="250" r="84" fill="none" stroke="#EADCC8" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="250" y="18" font-size="11" fill="#B9A997" text-anchor="middle">北</text>
+        <text x="250" y="492" font-size="11" fill="#B9A997" text-anchor="middle">南</text>
+        <text x="4" y="252" font-size="11" fill="#B9A997">西</text>
+        <text x="496" y="252" font-size="11" fill="#B9A997" text-anchor="end">东</text>
+        <text x="400" y="86" font-size="10" fill="#C8B8A4">1km</text>
+
+        <circle cx="250" cy="250" r="10" fill="#A3560F"/>
+        <circle cx="250" cy="250" r="18" fill="none" stroke="#A3560F" stroke-width="1.4" opacity="0.35"/>
+        <text x="250" y="288" font-size="12.5" font-weight="700" fill="#8E420C" text-anchor="middle">金火花（新店）</text>
+
+        <circle cx="247" cy="96" r="7" fill="#C2410C"/>
+        <text x="247" y="86" font-size="10.5" font-weight="700" fill="#9A2F06" text-anchor="middle">清真马凯 4.2·925m</text>
+
+        <circle cx="180" cy="392" r="6" fill="#6B5F54"/>
+        <text x="176" y="410" font-size="10" fill="#3E352A" text-anchor="middle">2元烧烤 3.7·910m</text>
+
+        <circle cx="168" cy="110" r="6" fill="#8A7C6E"/>
+        <text x="162" y="126" font-size="10" fill="#5A4F44" text-anchor="middle">鑫锦州炭火 1156m</text>
+
+        <circle cx="250" cy="160" r="6" fill="#8A7C6E"/>
+        <text x="330" y="164" font-size="10" fill="#5A4F44">嗨纪民谣酒场 4.5·1.6km</text>
+      </svg>
+      <div class="mapnote">按 POI 经纬度实算方位与直线距离 · 数据来源：海鸥 CRM</div>
+    </div>
+
+    <div class="card">
+      <table>
+        <tr><th>门店</th><th>距离</th><th>星级</th><th>评价</th><th>人均</th></tr>
+        <tr class="self"><td><b>金火花（本店）</b></td><td>—</td><td class="hot">未开业</td><td class="hot">0</td><td>按 50 估</td></tr>
+        <tr><td>清真马凯烧烤</td><td class="hot">925m 南</td><td>4.2</td><td>47</td><td>51</td></tr>
+        <tr><td>2 元烧烤海鲜烤鱼</td><td>910m 西南</td><td>3.7</td><td>2</td><td>33</td></tr>
+        <tr><td>鑫锦州炭火烤串</td><td>1156m 东南</td><td>3.9</td><td>20</td><td>52</td></tr>
+        <tr><td>重庆小李烧烤</td><td>1747m 西南</td><td>4.4</td><td>25</td><td>41</td></tr>
+        <tr><td>嗨纪民谣·烧烤酒场</td><td>1605m 南</td><td>3.5</td><td>65</td><td>81</td></tr>
+        <tr><td>大胖烤串·吉林烧烤</td><td>3196m 南</td><td class="ok">4.4</td><td class="ok">1224</td><td>67</td></tr>
+      </table>
+      <p style="margin-top:9px;">塘沽商圈烧烤类在营 <b>33 家</b>、烤串类在营 <b>10 家</b>——供给很密。但<b>「自助烧烤」在营 0 家</b>。</p>
+    </div>
+
+    <div class="card">
+      <h3>三个判断</h3>
+      <div class="li"><span class="num">1</span><div><b>"自己烤"这一带没人做。</b>33 家烧烤里，全是"店里烤好端上来"。<b>你是唯一一家让客人自己动手的。</b>这是差异化，也是风险——见第四节。</div></div>
+      <div class="li"><span class="num">2</span><div><b>最近的对手是 925 米的清真马凯（4.2 分/47 条/人均 51）。</b>评分比你将来会有的高，但评价只有 47 条，<b>说明它也没把线上做起来。</b>你开业期狠狠做评价，三个月就能追平。</div></div>
+      <div class="li"><span class="num">3</span><div><b>真正的价格对手是 910 米的「2 元烧烤」（人均 33）。</b>它打的也是低价。<b>你跟它拼"1 元 2 元"，永远拼不过——你 300 平米，它可能只是一个档口。</b>你的便宜必须"有理由"，不能只是"更便宜"。</div></div>
+    </div>
+
+    <div class="warn">
+      <b>头部在 3.2 公里外：大胖烤串 4.4 分 / 1224 条评价 / 人均 67。</b>它证明了一件事——<b>塘沽人愿意为烤串花 67 元，只要店够好。</b>你不用把价格打到 33，<b>把 50 元这个档做出"值"来，就够了。</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>💬</i>四、"自助"这两个字怎么说，决定这家店的生死</h2>
+
+    <div class="card lead">
+      <h3>顾客看到"自助烧烤"，第一反应往往是两个误解。</h3>
+      <p><strong>误解一：「是不是自助餐？随便吃？」</strong>一群人来问"多少钱一位"，然后发现是按串算，觉得被骗。</p>
+      <p><strong>误解二：「我自己烤？那我花钱来干活？」</strong>尤其带老人、带孩子的家庭客，直接劝退。</p>
+      <p><strong>所以这两个字不能单独挂在门头上，必须配一句解释。</strong></p>
+    </div>
+
+    <div class="card">
+      <h3>建议的表达（这句是这家店最值钱的一句话）</h3>
+      <p style="background:#FFF8EC;border-radius:9px;padding:14px 16px;font-size:15px;color:#8E420C;line-height:1.9;">
+        <b>「没有烤串师傅，所以便宜」</b><br>
+        <span style="font-size:13.5px;color:#8A7A66;">副标题：自己动手 · 扁签好翻 · 一串一串烤 · 人均 50</span>
+      </p>
+      <p style="margin-top:11px;"><b>为什么这句强：</b>它把"自助"从"要你干活"翻译成"<b>我把师傅的工资让给你了</b>"。<b>顾客一听就懂，还觉得自己占了便宜。</b>——这比"我们便宜"有力十倍。</p>
+      <p><b>怎么落地：</b>门头一行主文案 + 桌卡第一行 + 点评店铺简介第一句 + 团购标题前缀，全部用这一句。</p>
+    </div>
+
+    <div class="danger">
+      <b>但这句话成立有个前提：真的便宜。</b>如果人均做到 60—70，还说自己"省了师傅所以便宜"，<b>顾客会觉得被耍</b>。所以要守住人均 50 这条线（按你的 45% 毛利，这个价位是撑得住的）。<b>"省了师傅"这个理由，只能配"人均 50"这个事实。</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>🔥</i>五、最大的风险不是毛利，是"烤糊了"</h2>
+
+    <div class="card">
+      <p><b>薄利多销靠什么？靠复购。</b>而自助烤的复购，全押在"第一次烤得好不好吃"上。</p>
+      <p><b>第一次烤糊了 → 不好吃 → 再也不来 → 你只有一次机会。</b></p>
+      <p>所以这家店的核心运营，不是营销，是<b>把"新手也能烤好"这件事设计出来</b>。扁签好翻，这个方向对了，但还不够。</p>
+    </div>
+
+    <div class="card">
+      <h3>六个必须做的动作（成本都很低）</h3>
+      <table>
+        <tr><th>动作</th><th>具体怎么做</th><th>解决什么</th></tr>
+        <tr class="self"><td><b>① 桌卡三步图</b></td><td>一页纸：放串 → 刷油 → <b>看边缘滋滋响就翻</b>。<b>不要写文字教程，画三张图</b></td><td>新手第一次不慌</td></tr>
+        <tr class="self"><td><b>② 计时小沙漏</b></td><td>每桌一个小沙漏（2 分钟），<b>沙漏完就翻面</b>。成本几块钱</td><td>把"凭感觉"变成"有依据"</td></tr>
+        <tr><td><b>③ 服务员首轮巡台</b></td><td>第一轮串上桌后 3 分钟内，<b>必须有人过来帮着翻一次、说一句</b>。这一句话比任何广告都值钱</td><td>防止第一轮全糊</td></tr>
+        <tr><td><b>④ 难烤的串后厨代烤</b></td><td><b>鸡翅、厚肉、生蚝这类难烤的，默认后厨烤好端上来</b>，只有薄肉片、蔬菜让客人自己烤</td><td>减少失败率，也减少投诉</td></tr>
+        <tr><td><b>⑤ 糊了免费换</b></td><td>明确写出来"<b>自己烤糊的，免费换一串</b>"（限首次）。成本极低</td><td>把"怕丢脸"的顾虑消掉</td></tr>
+        <tr class="self"><td><b>⑥ 儿童/老人桌提前说明</b></td><td>带老人孩子的，<b>主动问一句"要不要我们帮您烤"</b></td><td>避免"花钱来干活"的负面感受</td></tr>
+      </table>
+    </div>
+
+    <div class="good">
+      <b>顺手说个优势：</b>"自己烤"对<strong>聚会和年轻人</strong>是加分项——热闹、有参与感、能待更久。<b>你那个 20 人区域，正是它的最佳场景。</b>所以别把它当成"缺点要弥补"，要当成"聚会卖点去打"。<b>散台卖给"想省事的"，20 人区卖给"想热闹的"。</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>🍢</i>六、菜单与价格结构</h2>
+
+    <div class="card">
+      <h3>串的定价逻辑：不按"便宜"定，按"算得清"定</h3>
+      <table>
+        <tr><th>档位</th><th>价格</th><th>放什么</th></tr>
+        <tr class="self"><td><b>引流串（3—5 款）</b></td><td>1.5—2.5 元</td><td>羊肉小串、板筋、豆皮、蔬菜。<b>让顾客"敢多点"</b></td></tr>
+        <tr><td><b>主力串（10—12 款）</b></td><td>3—6 元</td><td>羊肉大串、牛肉、五花、鸡翅、香菇——<b>客单主要靠这一档</b></td></tr>
+        <tr><td><b>形象菜（3—4 款）</b></td><td>12—25 元</td><td>烤羊排、烤鱼、大虾——<b>撑场面，20 人区必点</b></td></tr>
+        <tr><td><b>难烤的（后厨代烤）</b></td><td>按份</td><td>鸡翅、生蚝、厚切肉</td></tr>
+      </table>
+      <p style="margin-top:9px;"><b>关键：菜单要控制在 25 款以内。</b>串越多，备货越乱、损耗越大——<b>你毛利只有 45%，损耗就是直接挖利润。</b></p>
+    </div>
+
+    <div class="card">
+      <h3>套餐：把"人多"这件事卖出去</h3>
+      <table>
+        <tr><th>套餐</th><th>内容</th><th>价格</th><th>给谁</th></tr>
+        <tr class="self"><td><b>两人小酌</b></td><td>串 20 支 + 凉菜 + 2 瓶酒/饮料</td><td class="ok">98—118</td><td>情侣、朋友两人</td></tr>
+        <tr class="self"><td><b>四人聚餐</b></td><td>串 45 支 + 2 凉菜 + 1 热菜 + 酒水</td><td class="ok hot">198—228</td><td><b>主力款，聚餐最常见</b></td></tr>
+        <tr class="self"><td><b>20 人包区</b></td><td>串 200 支 + 4 凉菜 + 2 热菜 + 啤酒畅饮 + 炭火</td><td class="ok hot">1580—1880</td><td><b>团建/生日，你的招牌</b></td></tr>
+        <tr><td>单人尝鲜</td><td>串 10 支 + 饮料</td><td>39—49</td><td>工作日中午、独食</td></tr>
+      </table>
+      <p style="margin-top:9px;"><b>20 人区要单独做成一档产品，不能只是"桌子"。</b>它一天只接一场，但一场做 1600—1800 元，<b>等于散台六七桌的营业额，而且不用翻台。</b>这是你 300 平米里最值钱的一块。</p>
+    </div>
+
+    <div class="warn">
+      <b>酒水这块要改个思路：</b>你说"酒水不挣钱"。<b>但烧烤的复购，一半靠"能喝酒"。</b>如果酒水真的零毛利，<b>建议改成"低于市面价但不亏"</b>——比如市面 8 元的啤酒卖 6 元，顾客觉得便宜、你还留 2 元。<b>零毛利卖酒，是在拿自己的利润补贴别人的酒局。</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>🚀</i>七、开业九十天</h2>
+    <div class="card">
+      <h3>第 1—2 周 · 开业前必须齐（新店流量扶持只有一次）</h3>
+      <div class="tl">
+        <div class="tl-item"><b>门头与文案</b>主文案「没有烤串师傅，所以便宜」+ 副标题定稿，灯箱/门贴/桌卡一次做齐</div>
+        <div class="tl-item"><b>店铺页</b>点评店铺建好、菜品图拍好（串的图必须"冒油、有炭火"）、人均标 50、营业时间、20 人区可预订</div>
+        <div class="tl-item"><b>团购上线</b>四档套餐上齐，<b>价格与店内一致</b>，别线上一个价线下一个价</div>
+        <div class="tl-item"><b>体验三件套</b>桌卡三步图、沙漏、糊了免费换的承诺牌——<b>开张前必须到位</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>第 3—6 周 · 抢评价（这是新店唯一的窗口）</h3>
+      <div class="li"><span class="num">1</span><div><b>开业期顾客最有新鲜感，也最愿意写。</b>目标：<b>30 天内 30 条真实评价，评分 4.5 以上。</b></div></div>
+      <div class="li"><span class="num">2</span><div><b>三个触点：</b>结账时一句、团购核销时一句、20 人区聚餐结束后一句（这群人最容易写、写得最长）。</div></div>
+      <div class="li"><span class="num">3</span><div><b>差评当天回。</b>新店第一条差评，如果能当天回复并给出补偿，<b>反而会加分</b>。</div></div>
+    </div>
+
+    <div class="card">
+      <h3>第 7—12 周 · 把 20 人区卖满</h3>
+      <div class="li"><span class="num">1</span><div><b>20 人区单独做线上可预订</b>，标题写"团建/生日/聚会包区"。<b>这是你唯一能一单做 1600+ 的产品。</b></div></div>
+      <div class="li"><span class="num">2</span><div><b>周中补贴周末：</b>周一到周四做"20 人区 9 折"，<b>周末不打折</b>——周末本来就满，打折是白送钱。</div></div>
+      <div class="li"><span class="num">3</span><div><b>开始小额推广</b>：星级 4.5 以上、进店率达标再开，30—50 元/天起。</div></div>
+    </div>
+
+    <div class="warn">
+      <b>90 天的三个指标：</b>① 评价 ≥ 30 条、评分 ≥ 4.5；② 日均客流 ≥ 90 人（保本线）；③ 20 人区每周至少卖 2 场。<b>三条里第一条最容易，第三条最值钱。</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>🧾</i>八、运营 SOP（每周固定做什么）</h2>
+    <div class="card">
+      <table>
+        <tr><th>频率</th><th>动作</th><th>谁做</th></tr>
+        <tr><td>每日</td><td>评价监控与回复、差评申诉；<b>统计当天客流和串销量</b></td><td>我方 + 店长</td></tr>
+        <tr class="self"><td><b>每周</b></td><td><b>看四个数：客流、桌均、串销量 TOP5、20 人区场次</b>；对一次竞对（清真马凯、2 元烧烤的活动与评分）</td><td>我方</td></tr>
+        <tr><td>每周</td><td><b>更新"烤糊投诉"记录</b>：哪款串被投诉最多，考虑转后厨代烤或下架</td><td>店长</td></tr>
+        <tr><td>每月</td><td>套餐调价与换品；月报；<b>20 人区回访已消费过的客户</b>（这群人是复购金矿）</td><td>我方 + 店长</td></tr>
+        <tr><td>每季</td><td>复核毛利是否还在 45% 以上；<b>如果掉到 40% 以下，先查损耗和酒水</b></td><td>双方</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>⚠️</i>九、四个必须提前认的风险</h2>
+    <div class="card">
+      <div class="li"><span class="num">1</span><div><b>毛利率太薄，没有容错。</b>45% 意味着<b>食材涨一次价、浪费一批货，利润就没了</b>。所以损耗管理比营销重要，<b>每天必须盘库存</b>。</div></div>
+      <div class="li"><span class="num">2</span><div><b>"自助"挡掉一部分客人。</b>带老人小孩的、想吃现成的，会直接不来。<b>所以散台和 20 人区要分开卖</b>：散台讲"便宜快活"，包区讲"热闹好玩"。</div></div>
+      <div class="li"><span class="num">3</span><div><b>300 平米的固定成本，客流不够就是硬亏。</b>开业前三个月如果日均上不了 90 人，<b>要先收缩（减人、缩时段），而不是继续降价</b>。</div></div>
+      <div class="li"><span class="num">4</span><div><b>炭火和排烟是隐性成本大户。</b>冬天门窗紧闭，排烟不好就是满屋子烟，<b>体验直接崩</b>。这项要在开业前实测，不要等客人投诉。</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>💰</i>十、报价与回本</h2>
+    <div class="card">
+      <table>
+        <tr><th>方案</th><th>周期</th><th>价格</th><th>折月</th><th>折日</th></tr>
+        <tr><td>标准价</td><td>三个月一期</td><td>12000 元</td><td>4000 元</td><td>133 元</td></tr>
+        <tr class="self"><td><b>本次特惠</b></td><td>三个月一期</td><td class="hot"><b>8000 元</b></td><td>2667 元</td><td>89 元</td></tr>
+      </table>
+      <p style="margin-top:10px;">按毛利 45% 测算：<b>每天多做 198 元流水即可回本</b>——按人均 50 算，<b>就是每天多来 4 个人。</b></p>
+      <p><b>而你的盘子是 100 座。</b>每天多来 4 个人，对这个体量来说不到半桌。<b>这个回本量级，几乎是开业后自然能达到的。</b></p>
+    </div>
+    <div class="warn">
+      <b>不含项：</b>不含菜品实拍、不含推广费（直接充平台）、不含物料印刷（门头/桌卡/沙漏）。<b>三个月一期，不押年框。</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><i>🤝</i>十一、需要门店配合的四件事</h2>
+    <div class="card">
+      <div class="li"><span class="num">1</span><div><b>人均 50 这条线要守住。</b>"没有烤串师傅所以便宜"这句话，<b>只能配 50 元的人均</b>。涨到 60 以上，这句话就变成反效果。</div></div>
+      <div class="li"><span class="num">2</span><div><b>服务员必须愿意开口教客人烤。</b>这一句"我帮您翻一下"，决定复购。<b>不教，第一次就烤糊，后面全白做。</b></div></div>
+      <div class="li"><span class="num">3</span><div><b>每天盘库存。</b>毛利 45% 的店，损耗是直接从利润里挖的。<b>卖不完的串怎么处理，要有规矩。</b></div></div>
+      <div class="li"><span class="num">4</span><div><b>20 人区要当产品卖，不能当桌子租。</b>有人订就按套餐走，别让它空着，也别临时加价。</div></div>
+    </div>
+    <div class="card lead">
+      <h3>一句话总结</h3>
+      <p>你这个模式的逻辑是对的——<strong>省掉师傅，把成本让给顾客，靠客流赚钱。</strong>但要记住两件事：<strong>第一，保本线是一天 90 人，一切动作都为"坐满"服务；第二，第一次烤糊了，就再没有第二次。</strong></p>
+      <p><strong>所以这家店真正的运营，不在打折，在"让人第一次就烤得好吃"和"把 20 人区卖满"。</strong></p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p><b>数据来源</b>：海鸥 CRM（门店信息、塘沽商圈烧烤/烤串类在营门店、竞对星级/评价/人均、经纬度实算距离）；门店面积、座位、毛利结构由门店提供<br>
+    数据时间：2026-11-25</p>
+    <p style="margin-top:8px;">保本点与回本为估算（房租、人工为区间假设），实际以门店真实成本为准；星级、营业额不作承诺</p>
+  </div>
+
+</div>
+</body>
+</html>
